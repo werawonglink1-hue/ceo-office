@@ -1,0 +1,165 @@
+# Style preset: motivational animated parable
+# Distilled from two Simply Animated Shorts (see ../README.md). Palette values were sampled
+# from frames and adjusted; timing, audio, export and QA values are our proposed standard.
+id: simply-parable
+version: 1
+
+canvas:
+  width: 1080
+  height: 1920
+  fps: 30
+  duration_sec: { min: 30, target: 40, max: 45 }
+  safe_zone:            # fractions of the frame; main action and text stay inside
+    x: [0.08, 0.85]     # the right side holds the Shorts action buttons
+    y: [0.25, 0.75]     # the bottom holds the title and channel
+  top_black_band: 0.20  # empty dark space at the top of the frame
+  watermark:
+    text: "@YourChannel"
+    position: [0.5, 0.80]
+    opacity: 0.25
+    font: "JetBrains Mono"
+    size_px: 26
+
+palette:
+  common:
+    character_white: "#F2F2F2"
+    character_grey: "#9A9EA6"
+    outline: "#141414"
+    bubble_fill: "#0B0B0F"
+    bubble_text: "#FFFFFF"
+    bubble_border: "#FFFFFF"
+  warm_room:
+    background: "#070709"
+    wall: "#3A3330"
+    lamp_light: "#F3E3A0"
+    rug: "#461D25"
+    curtain: "#8A1E2A"
+    window_night: "#181D35"
+    floor: "#221816"
+    armchair: "#41493A"
+    accent_shirt: "#C87F9A"
+  flashback_desat:
+    sky: "#121214"
+    brick: "#2C2020"
+    uniform: "#1E2235"
+    sign: "#DDDAC9"
+    accent_red: "#8B0F14"
+  hell_slope:
+    sky: "#030305"
+    horizon_glow: "#4F2326"
+    slope: "#3E2C2F"
+    cliff: "#443A3B"
+    boulder: "#705559"
+    peak_background: "#3A0507"
+  aura_peak:
+    core: "#FFE3B0"
+    mid: "#EF4239"
+    outer: "#5C060B"
+  aura_peak_alt:        # use this for our own episodes so the peak does not copy the reference
+    core: "#FFF4D6"
+    mid: "#9FD8FF"
+    outer: "#FFD27A"
+
+typography:
+  latin: { family: "Inter", weight: 700 }
+  thai: { family: "Noto Sans Thai", weight: 700, fallback: "Kanit" }
+  bubble: { uppercase: true, size_px: 44, max_words: 14, corner_radius: 22, border_px: 3 }
+  title_slam: { size_px: 150, letter_spacing: 0.04, glow: true }
+
+character:
+  head_to_body_ratio: 0.2
+  outline_px: [6, 8]
+  limbs: capsule
+  face_detail_options: [none, brows, brows_beard, closed_eyes]
+  identity_rule: "1–2 signature props + 1 identity color per character"
+  idle:
+    breathing_scale: 0.01
+    breathing_period_sec: 3.0
+  poses:
+    - idle_sit
+    - idle_stand
+    - cry_face_in_hands
+    - plead_open_palms
+    - slump
+    - crawl
+    - push_heavy
+    - cling_edge
+    - hang
+    - fall
+    - power_stance
+    - walk_determined
+
+story_types:
+  perspective_twist:
+    max_bubbles: 2
+    beats:              # [start, end] as fractions of the duration
+      - { name: hook,       range: [0.000, 0.075], emotion: { label: sad,         valence: -0.6, intensity: 0.6 } }
+      - { name: complaint,  range: [0.075, 0.200], emotion: { label: conflict,    valence: -0.5, intensity: 0.7 } }
+      - { name: flashback,  range: [0.200, 0.650], emotion: { label: shock,       valence: -0.9, intensity: 0.9 }, grade: flashback_desat }
+      - { name: return,     range: [0.650, 0.875], emotion: { label: realization, valence: -0.2, intensity: 0.8 }, camera: push_in }
+      - { name: resolve,    range: [0.875, 1.000], emotion: { label: warmth,      valence: 0.7,  intensity: 0.5 } }
+  struggle_rise:
+    max_bubbles: 0
+    title_slam_words: 1
+    beats:
+      - { name: hook,           range: [0.000, 0.075], emotion: { label: tension,  valence: -0.4, intensity: 0.7 } }
+      - { name: struggle,       range: [0.075, 0.350], emotion: { label: strain,   valence: -0.5, intensity: 0.7 } }
+      - { name: fall,           range: [0.350, 0.550], emotion: { label: shock,    valence: -0.8, intensity: 0.9 } }
+      - { name: breaking_point, range: [0.550, 0.675], emotion: { label: despair,  valence: -1.0, intensity: 0.4 }, audio: near_silence }
+      - { name: transformation, range: [0.675, 0.850], emotion: { label: surge,    valence: 0.6,  intensity: 1.0 }, grade: aura_peak }
+      - { name: title_slam,     range: [0.850, 0.950], emotion: { label: triumph,  valence: 1.0,  intensity: 1.0 } }
+      - { name: tail,           range: [0.950, 1.000], emotion: { label: pride,    valence: 0.7,  intensity: 0.4 }, loop_to_first_frame: true }
+
+emotion_map:            # used by the Emotion Director
+  sad:         { grade: cool,            key_light_k: 4200, vignette: 0.55, framing: wide,   camera: static,   tempo: 0.7, music: sparse_piano }
+  conflict:    { grade: cool,            key_light_k: 4000, vignette: 0.55, framing: wide,   camera: static,   tempo: 0.9, music: sparse_piano }
+  tension:     { grade: hell_slope,      key_light_k: 2400, vignette: 0.65, framing: wide,   camera: push_in,  tempo: 0.8, music: low_drone_heartbeat }
+  strain:      { grade: hell_slope,      key_light_k: 2400, vignette: 0.65, framing: medium, camera: push_in,  tempo: 0.7, music: low_drone_heartbeat }
+  shock:       { grade: flashback_desat, key_light_k: 6500, vignette: 0.60, framing: medium, camera: shake,    tempo: 1.4, music: chaos_hits }
+  despair:     { grade: cool,            key_light_k: 5000, vignette: 0.75, framing: close,  camera: static,   tempo: 0.5, music: heartbeat_only }
+  realization: { grade: warm_room,       key_light_k: 3000, vignette: 0.50, framing: close,  camera: push_in,  tempo: 0.4, music: silence_then_soft_chord }
+  warmth:      { grade: warm_room,       key_light_k: 2900, vignette: 0.40, framing: wide,   camera: static,   tempo: 0.6, music: soft_piano }
+  surge:       { grade: aura_peak,       key_light_k: 2000, vignette: 0.45, framing: medium, camera: push_in,  tempo: 1.3, music: riser }
+  triumph:     { grade: aura_peak,       key_light_k: 2000, vignette: 0.35, framing: medium, camera: shake,    tempo: 1.0, music: impact_boom }
+  pride:       { grade: aura_peak,       key_light_k: 2600, vignette: 0.40, framing: wide,   camera: static,   tempo: 0.6, music: tail_ambience }
+
+motion:
+  default_easing: easeInOutCubic
+  bubble_pop: { from_scale: 0.8, to_scale: 1.0, frames: 6, easing: easeOutBack }
+  title_slam: { overshoot_scale: 1.15, frames: 4, camera_shake_px: 18, shake_decay_frames: 12 }
+  slow_motion_at_peak: 0.5
+  lightning_flicker_frames: [2, 3]
+  flashback_transition: { type: dissolve, frames: [8, 12], alt: white_flash_2f }
+  particles: [rain, debris, embers, dust]
+
+text_timing:
+  min_hold_sec: 1.0
+  per_word_sec: 0.3
+
+audio:
+  layers: [music_bed, ambience, foley_sfx, impacts_risers, voice_optional]
+  silence_before_peak_sec: [0.5, 1.5]
+  loudness: { integrated_lufs: -14, true_peak_dbtp: -1, lra: 11 }
+  sample_rate: 48000
+  licensing: "licensed, royalty-free or self-generated audio only"
+
+export:
+  container: mp4
+  video: { codec: libx264, profile: high, pix_fmt: yuv420p, crf: 18, preset: slow, color: bt709 }
+  audio: { codec: aac, bitrate: 320k, sample_rate: 48000, channels: 2 }
+  faststart: true
+  preview: { width: 540, height: 960, crf: 28, preset: veryfast }
+  extras: [thumb.jpg, captions.srt, metadata.json]
+
+metadata:
+  title_rule: "the mantra, 6 words or fewer"
+  hashtags_default: ["#discipline", "#motivation", "#inspiration", "#foryou", "#mindset", "#consistency"]
+
+qa:
+  hook_within_sec: 3
+  check_text_reading_time: true
+  check_safe_zone: true
+  check_silence_before_peak: true
+  loudness_tolerance_lu: 1
+  require: { width: 1080, height: 1920, fps: 30, vcodec: h264, acodec: aac }
+  originality: "no reused characters, plots, titles or watermarks from reference channels"
