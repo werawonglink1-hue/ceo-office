@@ -1,0 +1,727 @@
+{
+  "story": {
+    "id": "mom-doesnt-understand",
+    "mantra": "แม่ไม่เข้าใจหรอก",
+    "type": "perspective_twist",
+    "language": "th",
+    "durationSec": 40,
+    "logline": "A tired daughter tells her mother she could never understand how exhausted she is, until three memories of her mother's own youth (the factory, the last bus, the money sent home) change how she sees the hands washing the dishes.",
+    "lesson": "The people who seem not to understand our tiredness have often carried more than we know.",
+    "beats": [
+      {
+        "id": "b1",
+        "name": "hook",
+        "startSec": 0,
+        "endSec": 3,
+        "purpose": "Late-night kitchen: a daughter slumped over her laptop, her mother at the sink with her back turned.",
+        "emotion": {
+          "label": "sad",
+          "valence": -0.6,
+          "intensity": 0.6
+        }
+      },
+      {
+        "id": "b2",
+        "name": "complaint",
+        "startSec": 3,
+        "endSec": 8,
+        "purpose": "The daughter lifts her head and says the line that hurts.",
+        "emotion": {
+          "label": "conflict",
+          "valence": -0.5,
+          "intensity": 0.7
+        },
+        "dialogue": [
+          {
+            "speakerId": "daughter",
+            "line": "แม่ไม่เข้าใจหรอก ว่าหนูเหนื่อยแค่ไหน"
+          }
+        ],
+        "onScreenText": "แม่ไม่เข้าใจหรอก ว่าหนูเหนื่อยแค่ไหน"
+      },
+      {
+        "id": "b3",
+        "name": "flashback",
+        "startSec": 8,
+        "endSec": 26,
+        "purpose": "Three memories of the mother at the same age: the factory line, the last bus home, the money sent to her family.",
+        "emotion": {
+          "label": "shock",
+          "valence": -0.9,
+          "intensity": 0.9
+        }
+      },
+      {
+        "id": "b4",
+        "name": "return",
+        "startSec": 26,
+        "endSec": 35,
+        "purpose": "Back in the kitchen the daughter sees her mother's bandaged hand holding out a plate, and covers her face.",
+        "emotion": {
+          "label": "realization",
+          "valence": -0.2,
+          "intensity": 0.8
+        }
+      },
+      {
+        "id": "b5",
+        "name": "resolve",
+        "startSec": 35,
+        "endSec": 40,
+        "purpose": "The daughter pours tea for her mother. The mother smiles. Hold.",
+        "emotion": {
+          "label": "warmth",
+          "valence": 0.7,
+          "intensity": 0.5
+        }
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "daughter",
+      "name": "ลูกสาว",
+      "archetype": "youth",
+      "headScale": 1.04,
+      "colors": {
+        "body": "#F2F2F2",
+        "accent": "#C87F9A",
+        "shirt": "#C87F9A",
+        "pants": "#3E4A5C",
+        "hair": "#2B211C"
+      },
+      "props": [
+        "ponytail"
+      ],
+      "sleeves": "short",
+      "pantsLength": "long",
+      "poses": [
+        "slump_table",
+        "plead_open_palms",
+        "look_down_sit",
+        "idle_sit",
+        "cry_face_in_hands",
+        "idle_stand",
+        "pour_tea"
+      ]
+    },
+    {
+      "id": "mother",
+      "name": "แม่",
+      "archetype": "parent",
+      "heightScale": 0.97,
+      "colors": {
+        "body": "#F2F2F2",
+        "accent": "#7A8F6A",
+        "shirt": "#7A8F6A",
+        "pants": "#4A3F36",
+        "hair": "#77716B"
+      },
+      "props": [
+        "bun",
+        "apron",
+        "bandage"
+      ],
+      "sleeves": "short",
+      "pantsLength": "long",
+      "poses": [
+        "wash_dishes",
+        "offer_cup",
+        "idle_sit"
+      ]
+    },
+    {
+      "id": "mother_young",
+      "name": "แม่ (ตอนสาว)",
+      "archetype": "worker",
+      "heightScale": 0.97,
+      "colors": {
+        "body": "#F2F2F2",
+        "accent": "#5E6F82",
+        "shirt": "#5E6F82",
+        "pants": "#2E3440",
+        "hair": "#1E1A18"
+      },
+      "props": [
+        "bun",
+        "bandage"
+      ],
+      "sleeves": "short",
+      "pantsLength": "long",
+      "poses": [
+        "sew",
+        "sleep_seated",
+        "count_money",
+        "look_down_sit"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "beatId": "b1",
+      "startSec": 0,
+      "durationSec": 3,
+      "sceneId": "kitchen_night",
+      "sceneParams": {
+        "laptop": 0.8,
+        "cups": 0,
+        "teapot": 0
+      },
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "from": {
+          "x": 560,
+          "y": 1050,
+          "zoom": 1.05
+        },
+        "to": {
+          "x": 560,
+          "y": 1050,
+          "zoom": 1.1
+        }
+      },
+      "cast": [
+        {
+          "characterId": "daughter",
+          "spot": "table_seat",
+          "pose": "slump_table",
+          "scale": 0.92,
+          "osc": [
+            {
+              "joint": "torso",
+              "amp": 1.2,
+              "periodSec": 3.4
+            }
+          ]
+        },
+        {
+          "characterId": "mother",
+          "spot": "sink",
+          "pose": "wash_dishes",
+          "hold": "dish",
+          "scale": 0.92,
+          "osc": [
+            {
+              "joint": "armN.1",
+              "amp": 7,
+              "periodSec": 0.8
+            },
+            {
+              "joint": "armF.1",
+              "amp": 5,
+              "periodSec": 0.9,
+              "phase": 1.2
+            }
+          ]
+        }
+      ],
+      "grade": "warm_night",
+      "audio": {
+        "music": "sparse_piano",
+        "musicGainDb": -2,
+        "ambience": "kitchen_night",
+        "sfx": [
+          {
+            "id": "dish_clink",
+            "at": 0.5
+          },
+          {
+            "id": "water_splash",
+            "at": 1.3,
+            "gainDb": -4
+          },
+          {
+            "id": "dish_clink",
+            "at": 2.2,
+            "gainDb": -3
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "beatId": "b2",
+      "startSec": 3,
+      "durationSec": 5,
+      "sceneId": "kitchen_night",
+      "sceneParams": {
+        "laptop": 0.8,
+        "cups": 0,
+        "teapot": 0
+      },
+      "framing": "wide",
+      "camera": {
+        "move": "static",
+        "from": {
+          "x": 600,
+          "y": 1030,
+          "zoom": 1.12
+        }
+      },
+      "cast": [
+        {
+          "characterId": "daughter",
+          "spot": "table_seat",
+          "pose": "slump_table",
+          "scale": 0.92
+        },
+        {
+          "characterId": "mother",
+          "spot": "sink",
+          "pose": "wash_dishes",
+          "hold": "dish",
+          "scale": 0.92,
+          "osc": [
+            {
+              "joint": "armN.1",
+              "amp": 7,
+              "periodSec": 0.8
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "characterId": "daughter",
+          "pose": "plead_open_palms",
+          "at": 0.25,
+          "durationSec": 0.6,
+          "easing": "easeOutCubic"
+        },
+        {
+          "characterId": "mother",
+          "at": 1.3,
+          "durationSec": 0,
+          "osc": []
+        },
+        {
+          "characterId": "mother",
+          "pose": "slump_stand",
+          "at": 1.3,
+          "durationSec": 1.6,
+          "easing": "easeInOutSine"
+        }
+      ],
+      "grade": "warm_night",
+      "text": {
+        "kind": "bubble",
+        "content": "แม่ไม่เข้าใจหรอก ว่าหนูเหนื่อยแค่ไหน",
+        "speakerId": "daughter",
+        "at": 0.8,
+        "durationSec": 4.0
+      },
+      "audio": {
+        "music": "sparse_piano",
+        "musicGainDb": -4,
+        "ambience": "kitchen_night",
+        "sfx": [
+          {
+            "id": "chair_scrape",
+            "at": 0.25,
+            "gainDb": -2
+          },
+          {
+            "id": "bubble_pop",
+            "at": 0.8,
+            "gainDb": -6
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "beatId": "b3",
+      "startSec": 8,
+      "durationSec": 6,
+      "sceneId": "factory_floor",
+      "sceneParams": {
+        "workers": 8,
+        "flicker": 0.5
+      },
+      "framing": "medium",
+      "camera": {
+        "move": "push_in",
+        "from": {
+          "x": 560,
+          "y": 1020,
+          "zoom": 1.0
+        },
+        "to": {
+          "x": 500,
+          "y": 1060,
+          "zoom": 1.3
+        }
+      },
+      "cast": [
+        {
+          "characterId": "mother_young",
+          "spot": "machine_seat",
+          "pose": "sew",
+          "scale": 0.92,
+          "osc": [
+            {
+              "joint": "armN.1",
+              "amp": 7,
+              "periodSec": 0.32
+            },
+            {
+              "joint": "armF.1",
+              "amp": 6,
+              "periodSec": 0.36,
+              "phase": 0.8
+            },
+            {
+              "joint": "head",
+              "amp": 2,
+              "periodSec": 1.4
+            }
+          ]
+        }
+      ],
+      "grade": "flashback_desat",
+      "text": {
+        "kind": "caption",
+        "content": "20 ปีก่อน",
+        "at": 0.4,
+        "durationSec": 2.2
+      },
+      "audio": {
+        "music": "flashback_pad",
+        "ambience": "factory_room",
+        "sfx": [
+          {
+            "id": "sewing_burst",
+            "at": 0.6
+          },
+          {
+            "id": "sewing_burst",
+            "at": 2.3,
+            "gainDb": -2
+          },
+          {
+            "id": "sewing_burst",
+            "at": 4.1
+          }
+        ]
+      },
+      "transitionIn": "dissolve"
+    },
+    {
+      "id": "s4",
+      "beatId": "b3",
+      "startSec": 14,
+      "durationSec": 6,
+      "sceneId": "night_bus",
+      "sceneParams": {
+        "speed": 1,
+        "sway": 0.6
+      },
+      "framing": "medium",
+      "camera": {
+        "move": "static",
+        "from": {
+          "x": 560,
+          "y": 1030,
+          "zoom": 1.15
+        }
+      },
+      "cast": [
+        {
+          "characterId": "mother_young",
+          "spot": "seat",
+          "pose": "sleep_seated",
+          "hold": "rice_bag",
+          "scale": 0.92,
+          "osc": [
+            {
+              "joint": "head",
+              "amp": 4,
+              "periodSec": 2.6
+            },
+            {
+              "joint": "torso",
+              "amp": 1.5,
+              "periodSec": 2.6,
+              "phase": 0.6
+            }
+          ]
+        }
+      ],
+      "grade": "flashback_desat",
+      "audio": {
+        "music": "flashback_pad",
+        "musicGainDb": -3,
+        "ambience": "bus_interior",
+        "sfx": [
+          {
+            "id": "bus_brake",
+            "at": 4.6,
+            "gainDb": -4
+          }
+        ]
+      },
+      "transitionIn": "cut"
+    },
+    {
+      "id": "s5",
+      "beatId": "b3",
+      "startSec": 20,
+      "durationSec": 6,
+      "sceneId": "rented_room",
+      "sceneParams": {
+        "envelope": 0,
+        "notes": 2
+      },
+      "framing": "close",
+      "camera": {
+        "move": "push_in",
+        "from": {
+          "x": 560,
+          "y": 1080,
+          "zoom": 1.55
+        },
+        "to": {
+          "x": 580,
+          "y": 1090,
+          "zoom": 1.75
+        }
+      },
+      "cast": [
+        {
+          "characterId": "mother_young",
+          "spot": "table_seat",
+          "pose": "count_money",
+          "hold": "banknotes",
+          "scale": 0.92,
+          "osc": [
+            {
+              "joint": "armN.1",
+              "amp": 4,
+              "periodSec": 0.7
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "characterId": "mother_young",
+          "at": 2.6,
+          "durationSec": 0,
+          "hold": "envelope",
+          "osc": []
+        },
+        {
+          "characterId": "mother_young",
+          "pose": "look_down_sit",
+          "at": 3.6,
+          "durationSec": 1.2,
+          "easing": "easeInOutSine"
+        }
+      ],
+      "grade": "flashback_desat",
+      "vfx": [
+        {
+          "type": "heartbeat_pulse",
+          "at": 0.5,
+          "durationSec": 5.5,
+          "params": {
+            "bpm": 58
+          }
+        }
+      ],
+      "audio": {
+        "music": "heartbeat_only",
+        "ambience": "quiet_room",
+        "ambienceGainDb": -6,
+        "sfx": [
+          {
+            "id": "coins",
+            "at": 0.8,
+            "gainDb": -8
+          },
+          {
+            "id": "paper_rustle",
+            "at": 2.6,
+            "gainDb": -4
+          }
+        ]
+      },
+      "transitionIn": "cut"
+    },
+    {
+      "id": "s6",
+      "beatId": "b4",
+      "startSec": 26,
+      "durationSec": 9,
+      "sceneId": "kitchen_night",
+      "sceneParams": {
+        "laptop": 0.5,
+        "cups": 0,
+        "teapot": 0
+      },
+      "framing": "medium",
+      "camera": {
+        "move": "push_in",
+        "from": {
+          "x": 530,
+          "y": 960,
+          "zoom": 1.35
+        },
+        "to": {
+          "x": 525,
+          "y": 970,
+          "zoom": 1.55
+        },
+        "easing": "easeInOutSine"
+      },
+      "cast": [
+        {
+          "characterId": "daughter",
+          "spot": "table_seat",
+          "pose": "look_down_sit",
+          "scale": 0.92
+        },
+        {
+          "characterId": "mother",
+          "spot": "table_stand",
+          "facing": -1,
+          "pose": "offer_cup",
+          "hold": "dish",
+          "scale": 0.92,
+          "z": 1
+        }
+      ],
+      "actions": [
+        {
+          "characterId": "daughter",
+          "pose": "idle_sit",
+          "at": 1.0,
+          "durationSec": 1.2,
+          "easing": "easeInOutSine"
+        },
+        {
+          "characterId": "daughter",
+          "pose": "cry_face_in_hands",
+          "at": 5.0,
+          "durationSec": 1.4,
+          "easing": "easeInOutSine"
+        }
+      ],
+      "grade": "warm_room",
+      "audio": {
+        "music": "silence_then_soft_chord",
+        "ambience": "kitchen_night",
+        "ambienceGainDb": -8,
+        "sfx": [
+          {
+            "id": "heartbeat",
+            "at": 2.2,
+            "gainDb": -4
+          }
+        ]
+      },
+      "transitionIn": "dissolve"
+    },
+    {
+      "id": "s7",
+      "beatId": "b5",
+      "startSec": 35,
+      "durationSec": 5,
+      "sceneId": "kitchen_night",
+      "sceneParams": {
+        "laptop": -1,
+        "cups": 1,
+        "teapot": 0
+      },
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "from": {
+          "x": 530,
+          "y": 990,
+          "zoom": 1.38
+        },
+        "to": {
+          "x": 530,
+          "y": 990,
+          "zoom": 1.45
+        }
+      },
+      "cast": [
+        {
+          "characterId": "mother",
+          "spot": "table_seat",
+          "pose": "idle_sit",
+          "scale": 0.92
+        },
+        {
+          "characterId": "daughter",
+          "spot": "table_stand",
+          "facing": -1,
+          "pose": "idle_stand",
+          "hold": "teapot",
+          "scale": 0.92
+        }
+      ],
+      "actions": [
+        {
+          "characterId": "daughter",
+          "pose": "pour_tea",
+          "at": 0.3,
+          "durationSec": 0.9,
+          "easing": "easeInOutSine"
+        },
+        {
+          "characterId": "daughter",
+          "pose": "idle_stand",
+          "at": 2.8,
+          "durationSec": 0.8,
+          "easing": "easeInOutSine"
+        },
+        {
+          "characterId": "mother",
+          "at": 3.0,
+          "durationSec": 0,
+          "face": "closed_smile"
+        }
+      ],
+      "grade": "warm_room",
+      "audio": {
+        "music": "soft_piano",
+        "ambience": "kitchen_night",
+        "ambienceGainDb": -6,
+        "sfx": [
+          {
+            "id": "tea_pour",
+            "at": 1.0
+          },
+          {
+            "id": "cup_set",
+            "at": 2.9,
+            "gainDb": -2
+          }
+        ]
+      },
+      "transitionIn": "cut"
+    }
+  ],
+  "metadata": {
+    "title": "แม่ไม่เข้าใจหรอก",
+    "description": "ลูกบอกแม่ว่าแม่ไม่เข้าใจหรอกว่าเหนื่อยแค่ไหน จนได้เห็นว่ามือที่ล้างจานอยู่คู่นั้นผ่านอะไรมาบ้าง",
+    "hashtags": [
+      "#กำลังใจ",
+      "#ครอบครัว",
+      "#ข้อคิด",
+      "#motivation",
+      "#mindset",
+      "#foryou"
+    ]
+  },
+  "settings": {
+    "watermark": "@YourChannel",
+    "seed": 11,
+    "auraPalette": "aura_peak_alt"
+  }
+}

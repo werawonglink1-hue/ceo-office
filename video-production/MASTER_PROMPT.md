@@ -1,6 +1,6 @@
 # Master Prompt สำหรับระบบสร้างภาพยนตร์ AI แนว Motivational Animated Parable
 
-ไฟล์นี้มี 4 ส่วน
+ไฟล์นี้มี 5 ส่วน
 
 | ส่วน | ใช้กับ | ใช้ทำอะไร |
 |---|---|---|
@@ -8,6 +8,9 @@
 | **B. Episode Prompt** | ระบบที่สร้างเสร็จแล้ว หรือ Claude โดยตรง | สั่งสร้างตอนใหม่หนึ่งตอน |
 | **C. Visual Prompt** | โมเดลสร้างภาพหรือวิดีโอ เช่น Higgsfield, Kling, Veo | ใช้เมื่ออยากสร้างช็อตด้วย AI แทนการเรนเดอร์ด้วยโค้ด |
 | **D. ตัวอย่าง 2 ตอน** | ทุกส่วนข้างบน | เรื่องใหม่ที่ใช้สูตรเดียวกัน ไว้ทดสอบระบบ |
+| **E. Development Prompt** | Claude Code / Codex | พัฒนาระบบ ParableForge ที่สร้างแล้วต่อ |
+
+> **สร้างแล้ว:** ระบบที่ได้จากส่วน A อยู่ที่ [`parableforge/`](parableforge/) อ่านวิธีใช้ใน [`parableforge/README.md`](parableforge/README.md) และดูว่าต่างจากพรอมต์ตรงไหนเพราะอะไรใน [`parableforge/docs/DECISIONS.md`](parableforge/docs/DECISIONS.md) ถ้าจะพัฒนาต่อ ใช้ส่วน E
 
 **วิธีใช้กับ Claude Code / Codex:** เปิด repo นี้แล้วพิมพ์
 
@@ -80,16 +83,21 @@ It writes:
     qa_report.json and fail the run if any check fails.
 
 # TECH STACK (defaults; record any change and the reason in docs/DECISIONS.md)
-- TypeScript monorepo (pnpm), Node 20+.
-- Renderer: Remotion (React to frames to MP4). Check its license: it is free for individuals
-  and small teams, and larger companies need a company license. Keep the renderer behind a
-  Renderer interface so Motion Canvas (MIT) can replace it.
-- Schemas: zod, exported to JSON Schema in /schemas.
-- LLM: one provider-agnostic interface; default provider is the Claude API with the model id
-  read from config. Prompts are versioned files in /prompts. Use structured JSON output.
-- Media: ffmpeg and ffprobe on PATH.
-- Tests: vitest. Schema tests, golden-frame snapshot tests for each rig pose, and an
-  end-to-end test that renders a 3-second clip and runs the QA Gate on it.
+- TypeScript in one package, Node 20+, run with tsx (no build step).
+- Renderer: @napi-rs/canvas (Skia) draws each 1080x1920 frame; raw RGBA frames go to
+  ffmpeg over a pipe. Keep the renderer behind one class so another one can replace it.
+- Schemas: zod. One catalog module lists every scene, pose, effect and sound; the schema,
+  the LLM prompt and the tests all read it.
+- LLM: the Claude API through the official SDK, with the model pinned by an environment
+  variable or picked at run time. The reply is JSON checked in code with zod and a lint pass,
+  and the problems go back for a fix (at most 3 attempts). An offline template provider
+  covers runs without an API key.
+- Audio: generated in code (synths, noise, filters, reverb), normalised with our own
+  BS.1770-4 meter and a look-ahead true-peak limiter.
+- Media: ffmpeg and ffprobe on PATH. Convert RGB to YUV with an explicit BT.709 matrix.
+- Tests: vitest. Schema and catalog tests, loudness tests, story-provider tests with a mocked
+  client, a determinism test, and an end-to-end test that renders a short clip and runs the
+  QA Gate on it.
 - Secrets only from environment variables; never commit keys. Every random choice uses the seed.
 
 # DATA CONTRACTS (zod; keep the names)
@@ -125,8 +133,8 @@ Shot       { id, beatId, startSec, durationSec, sceneId,
   reference channels. Show violence symbolically, without gore.
 
 # MILESTONES (stop after each one, show the output, and wait for review)
-M1 Skeleton: monorepo, schemas, a YAML preset loader, a CLI stub, CI with tests.
-M2 Rig: SVG character rig and pose library, rendering a still 1080x1920 frame of the warm
+M1 Skeleton: the package, schemas, a YAML preset loader, a CLI stub, tests.
+M2 Rig: 2D character rig and pose library, rendering a still 1080x1920 frame of the warm
    room with two characters, plus golden-frame tests.
 M3 Motion: tweening, camera rig, particles, rope chains; a 5-second render of
    shots.json written by hand.
@@ -205,6 +213,8 @@ SHOT ตัวอย่าง (แทนค่าใน `< >`):
 
 ## D. ตัวอย่าง 2 ตอน (เรื่องใหม่ ใช้สูตรเดียวกัน)
 
+ทั้งสองตอนสร้างจริงแล้วใน [`parableforge/episodes/`](parableforge/episodes/) (`mom.episode.json`, `stronger.episode.json`) เรนเดอร์ด้วย `node bin/parable.mjs sample` ตอนที่ทำจริงต่างจากตารางเล็กน้อย เช่น ในช็อต 6 ของตอน A แม่ยกจานผลไม้มาให้ลูก
+
 ### ตอน A: "แม่ไม่เข้าใจหรอก ว่าหนูเหนื่อยแค่ไหน" (perspective_twist, 40 วินาที, ภาษาไทย)
 
 | # | เวลา | จังหวะ | ภาพ | กล้อง | ตัวหนังสือ/เสียง |
@@ -232,3 +242,44 @@ SHOT ตัวอย่าง (แทนค่าใน `< >`):
 | 7 | 37–38 | Tail | ตัดกลับไปภาพเดียวกับช็อต 1 (วนคลิป) | – | ลมเบา ๆ |
 
 สีตอนพีคใช้ฟ้าทอง (#9FD8FF / #FFD27A) แทนแดงส้ม เพื่อไม่ให้ซ้ำกับช่องต้นแบบ
+
+---
+
+## E. Development Prompt (พัฒนาระบบที่สร้างแล้วต่อ)
+
+เปิด repo นี้ใน Claude Code หรือ Codex แล้ววางพรอมต์ด้านล่าง แก้บรรทัด TASK เป็นงานที่ต้องการ
+
+```text
+# CONTEXT
+ParableForge is built and working: video-production/parableforge. Read these first, in order:
+- parableforge/README.md: usage, code layout, how to add a scene, pose, sound or preset.
+- parableforge/docs/DECISIONS.md: why it is built this way. Keep these decisions unless the
+  task says otherwise; if you change one, update the file and say why.
+- parableforge/docs/PLAN.md: status and suggested next steps.
+- presets/simply-parable.yaml: every number the renderer, the director and the QA Gate use.
+
+# RULES
+- src/catalog.ts is the contract between stories and the renderer. Add an id there only
+  together with its implementation; tests/catalog.test.ts fails otherwise.
+- Every random choice uses the episode seed. Rendering the same episode twice gives the
+  same frames.
+- Audio stays self-generated, or licensed with the licence recorded in metadata.json.
+- Never loosen a QA threshold to make an episode pass; fix the episode or the renderer.
+- Before each commit run `npm test` and `npm run typecheck`. Check visual changes with
+  `parable stills` and a `--draft` render before a full render.
+- Bump ENGINE_VERSION in src/pipeline.ts when a change alters the output for the same input.
+- Update README.md and docs/PLAN.md with the change.
+
+# TASK
+<one task, for example:
+ - Add a scene "city_stairs" (a night stairwell climbing out of frame) as a second stage for
+   struggle_rise, with spots, params and a palette group, and one sample episode that uses it.
+ - Render frames in parallel with worker threads and report the speed-up on both samples.
+ - Add an optional voice-over layer from a licensed TTS provider behind an interface, with
+   captions.srt following the spoken lines.>
+
+# DONE WHEN
+- The task works end to end from `parable new` or `parable render`.
+- Both sample episodes still render and pass the QA Gate.
+- Tests cover the new behaviour.
+```

@@ -59,6 +59,76 @@ palette:
     core: "#FFF4D6"
     mid: "#9FD8FF"
     outer: "#FFD27A"
+  # Scene palettes. These are the renderer's built-in colours; change one here to restyle a scene.
+  kitchen_night:
+    wall: "#4A403A"
+    wall_tile: "#5A524B"
+    ceiling: "#0E0C0C"
+    floor: "#3A2B24"
+    window_night: "#172038"
+    moon: "#E8E2C8"
+    bulb: "#FFE9A8"
+    bulb_light: "#F3D98A"
+    table: "#7A5538"
+    chair: "#6A4A31"
+    counter: "#5C5650"
+    counter_top: "#8E877F"
+    sink: "#A3AAB1"
+    fridge: "#B9BDC2"
+    laptop: "#2B2F36"
+    laptop_screen: "#9FC4FF"
+  factory_floor:
+    wall: "#3B4342"
+    wall_dark: "#232928"
+    floor: "#2A2C2B"
+    window_night: "#141A2C"
+    neon: "#DDF3FF"
+    machine: "#2F3A3F"
+    machine_hi: "#6D7E86"
+    table: "#6E6250"
+    fabric: "#B05A63"
+    worker_shirt: "#55606E"
+  night_bus:
+    wall: "#3E4448"
+    ceiling: "#1C2023"
+    floor: "#24272A"
+    night: "#0D1222"
+    city: "#1A2036"
+    street_lamp: "#FFC872"
+    interior_light: "#CFE3D8"
+    frame: "#8D949C"
+    seat: "#2F4A55"
+  rented_room:
+    wall: "#4C4A3C"
+    wall_stain: "#3E3C31"
+    floor: "#2E2721"
+    window_night: "#12182A"
+    bulb: "#FFE9A8"
+    bulb_light: "#EED390"
+    table: "#6B5440"
+    chair: "#5E4733"
+    mattress: "#6E6A78"
+    envelope: "#F0EAD8"
+    banknote: "#8FC09A"
+  storm_mountain:
+    sky_top: "#05060A"
+    sky_bottom: "#141828"
+    cloud: "#23293A"
+    ridge: "#0C0E15"
+    slope: "#3A3637"
+    slope_top: "#55504F"
+    cliff: "#211E20"
+    abyss: "#020203"
+    rock: "#5A5456"
+    boulder: "#706769"
+    crack_glow: "#9FD8FF"
+    dawn_top: "#2B2550"
+    dawn_mid: "#C8607A"
+    dawn_low: "#FFB36B"
+    sun: "#FFE2A0"
+  void:
+    top: "#050507"
+    glow: "#3A2A1E"
 
 typography:
   latin: { family: "Inter", weight: 700 }
@@ -67,7 +137,7 @@ typography:
   title_slam: { size_px: 150, letter_spacing: 0.04, glow: true }
 
 character:
-  head_to_body_ratio: 0.2
+  head_to_body_ratio: 0.16     # head height / standing height of the rig (about 1/6)
   outline_px: [6, 8]
   limbs: capsule
   face_detail_options: [none, brows, brows_beard, closed_eyes]
@@ -75,19 +145,31 @@ character:
   idle:
     breathing_scale: 0.01
     breathing_period_sec: 3.0
-  poses:
-    - idle_sit
+  poses:                # the rig's pose library (src/render/poses.ts)
     - idle_stand
-    - cry_face_in_hands
+    - idle_sit
+    - slump_stand
+    - slump_table
     - plead_open_palms
-    - slump
+    - cry_face_in_hands
+    - look_down_sit
+    - wash_dishes
+    - pour_tea
+    - offer_cup
+    - sew
+    - sleep_seated
+    - count_money
+    - walk_determined
     - crawl
     - push_heavy
+    - push_strain
+    - brace_back
+    - kneel_brace
+    - power_stance
+    - push_triumph
     - cling_edge
     - hang
     - fall
-    - power_stance
-    - walk_determined
 
 story_types:
   perspective_twist:
@@ -95,33 +177,33 @@ story_types:
     beats:              # [start, end] as fractions of the duration
       - { name: hook,       range: [0.000, 0.075], emotion: { label: sad,         valence: -0.6, intensity: 0.6 } }
       - { name: complaint,  range: [0.075, 0.200], emotion: { label: conflict,    valence: -0.5, intensity: 0.7 } }
-      - { name: flashback,  range: [0.200, 0.650], emotion: { label: shock,       valence: -0.9, intensity: 0.9 }, grade: flashback_desat }
+      - { name: flashback,  range: [0.200, 0.650], emotion: { label: shock,       valence: -0.9, intensity: 0.9 }, grade: flashback_desat, music: flashback_pad, camera: push_in }
       - { name: return,     range: [0.650, 0.875], emotion: { label: realization, valence: -0.2, intensity: 0.8 }, camera: push_in }
       - { name: resolve,    range: [0.875, 1.000], emotion: { label: warmth,      valence: 0.7,  intensity: 0.5 } }
   struggle_rise:
     max_bubbles: 0
     title_slam_words: 1
     beats:
-      - { name: hook,           range: [0.000, 0.075], emotion: { label: tension,  valence: -0.4, intensity: 0.7 } }
-      - { name: struggle,       range: [0.075, 0.350], emotion: { label: strain,   valence: -0.5, intensity: 0.7 } }
-      - { name: fall,           range: [0.350, 0.550], emotion: { label: shock,    valence: -0.8, intensity: 0.9 } }
+      - { name: hook,           range: [0.000, 0.075], emotion: { label: tension,  valence: -0.4, intensity: 0.7 }, grade: storm_night }
+      - { name: struggle,       range: [0.075, 0.350], emotion: { label: strain,   valence: -0.5, intensity: 0.7 }, grade: storm_night }
+      - { name: fall,           range: [0.350, 0.550], emotion: { label: shock,    valence: -0.8, intensity: 0.9 }, grade: storm_night }
       - { name: breaking_point, range: [0.550, 0.675], emotion: { label: despair,  valence: -1.0, intensity: 0.4 }, audio: near_silence }
       - { name: transformation, range: [0.675, 0.850], emotion: { label: surge,    valence: 0.6,  intensity: 1.0 }, grade: aura_peak }
-      - { name: title_slam,     range: [0.850, 0.950], emotion: { label: triumph,  valence: 1.0,  intensity: 1.0 } }
-      - { name: tail,           range: [0.950, 1.000], emotion: { label: pride,    valence: 0.7,  intensity: 0.4 }, loop_to_first_frame: true }
+      - { name: title_slam,     range: [0.850, 0.950], emotion: { label: triumph,  valence: 1.0,  intensity: 1.0 }, grade: dawn }
+      - { name: tail,           range: [0.950, 1.000], emotion: { label: pride,    valence: 0.7,  intensity: 0.4 }, grade: storm_night, loop_to_first_frame: true }
 
-emotion_map:            # used by the Emotion Director
-  sad:         { grade: cool,            key_light_k: 4200, vignette: 0.55, framing: wide,   camera: static,   tempo: 0.7, music: sparse_piano }
-  conflict:    { grade: cool,            key_light_k: 4000, vignette: 0.55, framing: wide,   camera: static,   tempo: 0.9, music: sparse_piano }
+emotion_map:            # used by the Emotion Director (src/story/director.ts); a beat's own grade, camera or music wins
+  sad:         { grade: cool_night,      key_light_k: 4200, vignette: 0.55, framing: wide,   camera: static,   tempo: 0.7, music: sparse_piano }
+  conflict:    { grade: cool_night,      key_light_k: 4000, vignette: 0.55, framing: wide,   camera: static,   tempo: 0.9, music: sparse_piano }
   tension:     { grade: hell_slope,      key_light_k: 2400, vignette: 0.65, framing: wide,   camera: push_in,  tempo: 0.8, music: low_drone_heartbeat }
   strain:      { grade: hell_slope,      key_light_k: 2400, vignette: 0.65, framing: medium, camera: push_in,  tempo: 0.7, music: low_drone_heartbeat }
-  shock:       { grade: flashback_desat, key_light_k: 6500, vignette: 0.60, framing: medium, camera: shake,    tempo: 1.4, music: chaos_hits }
-  despair:     { grade: cool,            key_light_k: 5000, vignette: 0.75, framing: close,  camera: static,   tempo: 0.5, music: heartbeat_only }
+  shock:       { grade: flashback_desat, key_light_k: 6500, vignette: 0.60, framing: medium, camera: shake,    tempo: 1.4, music: tension_pulse }
+  despair:     { grade: cool_night,            key_light_k: 5000, vignette: 0.75, framing: close,  camera: static,   tempo: 0.5, music: heartbeat_only }
   realization: { grade: warm_room,       key_light_k: 3000, vignette: 0.50, framing: close,  camera: push_in,  tempo: 0.4, music: silence_then_soft_chord }
   warmth:      { grade: warm_room,       key_light_k: 2900, vignette: 0.40, framing: wide,   camera: static,   tempo: 0.6, music: soft_piano }
-  surge:       { grade: aura_peak,       key_light_k: 2000, vignette: 0.45, framing: medium, camera: push_in,  tempo: 1.3, music: riser }
+  surge:       { grade: aura_peak,       key_light_k: 2000, vignette: 0.45, framing: medium, camera: push_in,  tempo: 1.3, music: epic_rise }
   triumph:     { grade: aura_peak,       key_light_k: 2000, vignette: 0.35, framing: medium, camera: shake,    tempo: 1.0, music: impact_boom }
-  pride:       { grade: aura_peak,       key_light_k: 2600, vignette: 0.40, framing: wide,   camera: static,   tempo: 0.6, music: tail_ambience }
+  pride:       { grade: aura_peak,       key_light_k: 2600, vignette: 0.40, framing: wide,   camera: static,   tempo: 0.6, music: tail_pad }
 
 motion:
   default_easing: easeInOutCubic
@@ -163,3 +245,6 @@ qa:
   loudness_tolerance_lu: 1
   require: { width: 1080, height: 1920, fps: 30, vcodec: h264, acodec: aac }
   originality: "no reused characters, plots, titles or watermarks from reference channels"
+  reference:            # the QA gate fails an episode that uses any of these
+    handles: ["@SimplyAnimatedVisuals", "Simply Animated"]
+    titles: ["RISE"]

@@ -1,0 +1,1143 @@
+{
+  "story": {
+    "id": "stronger",
+    "mantra": "Stronger",
+    "type": "struggle_rise",
+    "language": "en",
+    "durationSec": 38,
+    "logline": "On a storm-beaten mountain, a man pushes a boulder uphill until it rolls back and pins him at the cliff edge; at his breaking point he ignites and drives it to the summit at dawn.",
+    "lesson": "The weight that nearly breaks you is the weight that makes you stronger.",
+    "beats": [
+      {
+        "id": "b1",
+        "name": "hook",
+        "startSec": 0,
+        "endSec": 3,
+        "purpose": "Show the struggle in motion from the first frame.",
+        "emotion": {
+          "label": "tension",
+          "valence": -0.4,
+          "intensity": 0.7
+        }
+      },
+      {
+        "id": "b2",
+        "name": "struggle",
+        "startSec": 3,
+        "endSec": 14,
+        "purpose": "Every step costs; a slip nearly ends it.",
+        "emotion": {
+          "label": "strain",
+          "valence": -0.5,
+          "intensity": 0.7
+        }
+      },
+      {
+        "id": "b3",
+        "name": "fall",
+        "startSec": 14,
+        "endSec": 22,
+        "purpose": "The boulder rolls back and drives him to the cliff edge.",
+        "emotion": {
+          "label": "shock",
+          "valence": -0.8,
+          "intensity": 0.9
+        }
+      },
+      {
+        "id": "b4",
+        "name": "breaking_point",
+        "startSec": 22,
+        "endSec": 27,
+        "purpose": "Kneeling at the edge, arms shaking. Silence and a heartbeat.",
+        "emotion": {
+          "label": "despair",
+          "valence": -1,
+          "intensity": 0.4
+        }
+      },
+      {
+        "id": "b5",
+        "name": "transformation",
+        "startSec": 27,
+        "endSec": 34,
+        "purpose": "Light cracks through him; he drives the boulder to the summit.",
+        "emotion": {
+          "label": "surge",
+          "valence": 0.6,
+          "intensity": 1
+        }
+      },
+      {
+        "id": "b6",
+        "name": "title_slam",
+        "startSec": 34,
+        "endSec": 37,
+        "purpose": "Dawn on the summit. One word.",
+        "emotion": {
+          "label": "triumph",
+          "valence": 1,
+          "intensity": 1
+        },
+        "onScreenText": "STRONGER"
+      },
+      {
+        "id": "b7",
+        "name": "tail",
+        "startSec": 37,
+        "endSec": 38,
+        "purpose": "Cut back to the first image so the Short loops.",
+        "emotion": {
+          "label": "pride",
+          "valence": 0.7,
+          "intensity": 0.4
+        }
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "hero",
+      "name": "The Climber",
+      "archetype": "everyman",
+      "colors": {
+        "body": "#F2F2F2",
+        "accent": "#9FD8FF",
+        "shirt": "#F2F2F2"
+      },
+      "props": [],
+      "sleeves": "none",
+      "pantsLength": "none",
+      "faceDetail": "none",
+      "poses": [
+        "push_heavy",
+        "push_strain",
+        "brace_back",
+        "kneel_brace",
+        "push_triumph",
+        "power_stance"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "beatId": "b1",
+      "startSec": 0,
+      "durationSec": 3,
+      "sceneId": "storm_mountain",
+      "sceneParams": {
+        "storm": 1,
+        "cracks": 0.25
+      },
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "from": {
+          "x": 450,
+          "y": 1380,
+          "zoom": 1
+        },
+        "to": {
+          "x": 465,
+          "y": 1372,
+          "zoom": 1.04
+        },
+        "easing": "linear"
+      },
+      "cast": [
+        {
+          "characterId": "hero",
+          "pose": "push_heavy",
+          "scale": 0.8,
+          "touch": "boulder",
+          "osc": [
+            {
+              "joint": "legN.0",
+              "amp": 9,
+              "periodSec": 1.4
+            },
+            {
+              "joint": "legF.0",
+              "amp": 9,
+              "periodSec": 1.4,
+              "phase": 3.14159
+            },
+            {
+              "joint": "torso",
+              "amp": 2,
+              "periodSec": 1.4
+            }
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "target": "prop.boulder.s",
+          "keys": [
+            {
+              "t": 0,
+              "v": 0.636
+            },
+            {
+              "t": 3,
+              "v": 0.648,
+              "ease": "linear"
+            }
+          ]
+        }
+      ],
+      "grade": "storm_night",
+      "vfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "params": {
+            "intensity": 1,
+            "slant": 0.3
+          }
+        },
+        {
+          "type": "sky_lightning",
+          "at": 1.4
+        }
+      ],
+      "audio": {
+        "music": "low_drone_heartbeat",
+        "ambience": "storm",
+        "sfx": [
+          {
+            "id": "rock_scrape",
+            "at": 0.3
+          },
+          {
+            "id": "thunder",
+            "at": 1.45
+          }
+        ]
+      },
+      "transitionIn": "cut"
+    },
+    {
+      "id": "s2",
+      "beatId": "b2",
+      "startSec": 3,
+      "durationSec": 11,
+      "sceneId": "storm_mountain",
+      "sceneParams": {
+        "storm": 1
+      },
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "from": {
+          "x": 465,
+          "y": 1372,
+          "zoom": 1.04
+        },
+        "to": {
+          "x": 540,
+          "y": 1330,
+          "zoom": 1.14
+        },
+        "easing": "easeInOutSine"
+      },
+      "cast": [
+        {
+          "characterId": "hero",
+          "pose": "push_heavy",
+          "scale": 0.8,
+          "touch": "boulder",
+          "osc": [
+            {
+              "joint": "legN.0",
+              "amp": 9,
+              "periodSec": 1.5
+            },
+            {
+              "joint": "legF.0",
+              "amp": 9,
+              "periodSec": 1.5,
+              "phase": 3.14159
+            },
+            {
+              "joint": "torso",
+              "amp": 2,
+              "periodSec": 1.5
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "characterId": "hero",
+          "pose": "push_strain",
+          "at": 2.0,
+          "durationSec": 1.2
+        },
+        {
+          "characterId": "hero",
+          "pose": "brace_back",
+          "at": 5.4,
+          "durationSec": 0.25,
+          "easing": "easeOutQuad",
+          "osc": [
+            {
+              "joint": "armN",
+              "amp": 2.5,
+              "periodSec": 0.11
+            }
+          ]
+        },
+        {
+          "characterId": "hero",
+          "pose": "push_strain",
+          "at": 6.4,
+          "durationSec": 0.9,
+          "osc": [
+            {
+              "joint": "legN.0",
+              "amp": 9,
+              "periodSec": 1.6
+            },
+            {
+              "joint": "legF.0",
+              "amp": 9,
+              "periodSec": 1.6,
+              "phase": 3.14159
+            },
+            {
+              "joint": "torso",
+              "amp": 2,
+              "periodSec": 1.6
+            }
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "target": "prop.boulder.s",
+          "keys": [
+            {
+              "t": 0,
+              "v": 0.648
+            },
+            {
+              "t": 2.5,
+              "v": 0.661,
+              "ease": "linear"
+            },
+            {
+              "t": 5.2,
+              "v": 0.675,
+              "ease": "linear"
+            },
+            {
+              "t": 5.6,
+              "v": 0.661,
+              "ease": "easeOutQuad"
+            },
+            {
+              "t": 7.2,
+              "v": 0.664
+            },
+            {
+              "t": 11,
+              "v": 0.7,
+              "ease": "linear"
+            }
+          ]
+        },
+        {
+          "target": "prop.boulder.cracks",
+          "keys": [
+            {
+              "t": 0,
+              "v": 0.25
+            },
+            {
+              "t": 5.6,
+              "v": 0.6,
+              "ease": "step"
+            }
+          ]
+        }
+      ],
+      "grade": "storm_night",
+      "vfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "params": {
+            "intensity": 1,
+            "slant": 0.32
+          }
+        },
+        {
+          "type": "sky_lightning",
+          "at": 6.3
+        },
+        {
+          "type": "dust",
+          "at": 5.45,
+          "durationSec": 1.2,
+          "params": {
+            "x": 150,
+            "y": 1690
+          }
+        },
+        {
+          "type": "shake",
+          "at": 5.45,
+          "durationSec": 0.5,
+          "params": {
+            "amp": 10
+          }
+        }
+      ],
+      "audio": {
+        "music": "tension_pulse",
+        "ambience": "storm",
+        "sfx": [
+          {
+            "id": "rock_scrape",
+            "at": 1.0
+          },
+          {
+            "id": "rock_scrape",
+            "at": 3.6
+          },
+          {
+            "id": "foot_slip",
+            "at": 5.4
+          },
+          {
+            "id": "thunder",
+            "at": 6.35
+          },
+          {
+            "id": "rock_scrape",
+            "at": 8.4
+          }
+        ]
+      },
+      "transitionIn": "cut"
+    },
+    {
+      "id": "s3",
+      "beatId": "b3",
+      "startSec": 14,
+      "durationSec": 8,
+      "sceneId": "storm_mountain",
+      "sceneParams": {
+        "storm": 1,
+        "cracks": 0.6
+      },
+      "framing": "wide",
+      "camera": {
+        "move": "tilt"
+      },
+      "cast": [
+        {
+          "characterId": "hero",
+          "pose": "push_strain",
+          "scale": 0.8,
+          "touch": "boulder"
+        }
+      ],
+      "actions": [
+        {
+          "characterId": "hero",
+          "pose": "brace_back",
+          "at": 0.5,
+          "durationSec": 0.4,
+          "easing": "easeOutQuad",
+          "osc": [
+            {
+              "joint": "armN",
+              "amp": 2,
+              "periodSec": 0.1
+            },
+            {
+              "joint": "torso",
+              "amp": 1.5,
+              "periodSec": 0.13
+            }
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "target": "prop.boulder.s",
+          "keys": [
+            {
+              "t": 0,
+              "v": 0.7
+            },
+            {
+              "t": 0.6,
+              "v": 0.692,
+              "ease": "easeInQuad"
+            },
+            {
+              "t": 3.3,
+              "v": 0.34,
+              "ease": "easeInQuad"
+            },
+            {
+              "t": 5.6,
+              "v": 0.272,
+              "ease": "easeOutCubic"
+            },
+            {
+              "t": 8,
+              "v": 0.265,
+              "ease": "easeOutQuad"
+            }
+          ]
+        },
+        {
+          "target": "camera.x",
+          "keys": [
+            {
+              "t": 0,
+              "v": 540
+            },
+            {
+              "t": 3.4,
+              "v": -300
+            },
+            {
+              "t": 8,
+              "v": -400,
+              "ease": "easeOutQuad"
+            }
+          ]
+        },
+        {
+          "target": "camera.y",
+          "keys": [
+            {
+              "t": 0,
+              "v": 1330
+            },
+            {
+              "t": 3.4,
+              "v": 1950
+            },
+            {
+              "t": 8,
+              "v": 2060,
+              "ease": "easeOutQuad"
+            }
+          ]
+        },
+        {
+          "target": "camera.zoom",
+          "keys": [
+            {
+              "t": 0,
+              "v": 1.14
+            },
+            {
+              "t": 3.4,
+              "v": 1.0
+            },
+            {
+              "t": 8,
+              "v": 1.02
+            }
+          ]
+        }
+      ],
+      "grade": "storm_night",
+      "vfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "params": {
+            "intensity": 1,
+            "slant": 0.34
+          }
+        },
+        {
+          "type": "shake",
+          "at": 0.6,
+          "durationSec": 3.2,
+          "params": {
+            "amp": 14
+          }
+        },
+        {
+          "type": "shake",
+          "at": 5.4,
+          "durationSec": 0.6,
+          "params": {
+            "amp": 18
+          }
+        },
+        {
+          "type": "debris",
+          "at": 5.4,
+          "durationSec": 2.5,
+          "params": {
+            "x": -690,
+            "y": 2295,
+            "count": 16,
+            "dir": -1
+          }
+        },
+        {
+          "type": "dust",
+          "at": 5.3,
+          "durationSec": 1.4,
+          "params": {
+            "x": -640,
+            "y": 2260
+          }
+        }
+      ],
+      "audio": {
+        "music": "tension_pulse",
+        "musicGainDb": -2,
+        "ambience": "storm",
+        "sfx": [
+          {
+            "id": "boulder_roll",
+            "at": 0.4
+          },
+          {
+            "id": "foot_slip",
+            "at": 2.6
+          },
+          {
+            "id": "rock_crumble",
+            "at": 5.3
+          },
+          {
+            "id": "impact_boom",
+            "at": 5.35,
+            "gainDb": -8
+          }
+        ]
+      },
+      "transitionIn": "cut"
+    },
+    {
+      "id": "s4",
+      "beatId": "b4",
+      "startSec": 22,
+      "durationSec": 5,
+      "sceneId": "storm_mountain",
+      "sceneParams": {
+        "storm": 0.7,
+        "cracks": 0.6
+      },
+      "framing": "close",
+      "camera": {
+        "move": "push_in"
+      },
+      "cast": [
+        {
+          "characterId": "hero",
+          "pose": "kneel_brace",
+          "scale": 0.8,
+          "touch": "boulder",
+          "osc": [
+            {
+              "joint": "armN",
+              "amp": 2.2,
+              "periodSec": 0.09
+            },
+            {
+              "joint": "armF",
+              "amp": 2.2,
+              "periodSec": 0.1
+            },
+            {
+              "joint": "head",
+              "amp": 2,
+              "periodSec": 0.6
+            }
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "target": "prop.boulder.s",
+          "keys": [
+            {
+              "t": 0,
+              "v": 0.265
+            },
+            {
+              "t": 5,
+              "v": 0.258,
+              "ease": "linear"
+            }
+          ]
+        }
+      ],
+      "grade": "cool_night",
+      "vfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "durationSec": 1.6,
+          "params": {
+            "intensity": 0.45,
+            "slant": 0.2
+          }
+        },
+        {
+          "type": "heartbeat_pulse",
+          "at": 0.3,
+          "durationSec": 4.7,
+          "params": {
+            "bpm": 56
+          }
+        }
+      ],
+      "audio": {
+        "music": "heartbeat_only",
+        "ambience": "wind_light",
+        "ambienceGainDb": -6,
+        "sfx": []
+      },
+      "transitionIn": "cut"
+    },
+    {
+      "id": "s5",
+      "beatId": "b5",
+      "startSec": 27,
+      "durationSec": 7,
+      "sceneId": "storm_mountain",
+      "sceneParams": {
+        "storm": 0.5,
+        "cracks": 0.6
+      },
+      "framing": "close",
+      "camera": {
+        "move": "static"
+      },
+      "cast": [
+        {
+          "characterId": "hero",
+          "pose": "kneel_brace",
+          "scale": 0.8,
+          "touch": "boulder",
+          "osc": [
+            {
+              "joint": "armN",
+              "amp": 1.5,
+              "periodSec": 0.09
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "characterId": "hero",
+          "pose": "push_heavy",
+          "at": 1.3,
+          "durationSec": 0.5,
+          "easing": "easeOutBack",
+          "osc": []
+        },
+        {
+          "characterId": "hero",
+          "pose": "push_triumph",
+          "at": 2.4,
+          "durationSec": 0.6,
+          "osc": [
+            {
+              "joint": "legN.0",
+              "amp": 16,
+              "periodSec": 0.55
+            },
+            {
+              "joint": "legF.0",
+              "amp": 16,
+              "periodSec": 0.55,
+              "phase": 3.14159
+            }
+          ]
+        },
+        {
+          "characterId": "hero",
+          "pose": "push_heavy",
+          "at": 5.2,
+          "durationSec": 0.8,
+          "osc": []
+        }
+      ],
+      "tracks": [
+        {
+          "target": "prop.boulder.s",
+          "keys": [
+            {
+              "t": 0,
+              "v": 0.258
+            },
+            {
+              "t": 1.3,
+              "v": 0.258
+            },
+            {
+              "t": 2.4,
+              "v": 0.31,
+              "ease": "easeInQuad"
+            },
+            {
+              "t": 5.0,
+              "v": 0.97,
+              "ease": "linear"
+            },
+            {
+              "t": 7,
+              "v": 1.12,
+              "ease": "easeOutCubic"
+            }
+          ]
+        },
+        {
+          "target": "prop.boulder.crack",
+          "keys": [
+            {
+              "t": 0.3,
+              "v": 0
+            },
+            {
+              "t": 1.5,
+              "v": 1
+            }
+          ]
+        },
+        {
+          "target": "camera.x",
+          "keys": [
+            {
+              "t": 0,
+              "v": -470
+            },
+            {
+              "t": 1.3,
+              "v": -455
+            },
+            {
+              "t": 2.6,
+              "v": -150
+            },
+            {
+              "t": 5.0,
+              "v": 1180
+            },
+            {
+              "t": 7,
+              "v": 1380,
+              "ease": "easeOutCubic"
+            }
+          ]
+        },
+        {
+          "target": "camera.y",
+          "keys": [
+            {
+              "t": 0,
+              "v": 1990
+            },
+            {
+              "t": 1.3,
+              "v": 1985
+            },
+            {
+              "t": 2.6,
+              "v": 1850
+            },
+            {
+              "t": 5.0,
+              "v": 1020
+            },
+            {
+              "t": 7,
+              "v": 900,
+              "ease": "easeOutCubic"
+            }
+          ]
+        },
+        {
+          "target": "camera.zoom",
+          "keys": [
+            {
+              "t": 0,
+              "v": 1.75
+            },
+            {
+              "t": 1.3,
+              "v": 1.85
+            },
+            {
+              "t": 2.6,
+              "v": 1.15
+            },
+            {
+              "t": 5.0,
+              "v": 1.0
+            },
+            {
+              "t": 7,
+              "v": 1.0
+            }
+          ]
+        }
+      ],
+      "grade": "aura_peak",
+      "vfx": [
+        {
+          "type": "light_cracks",
+          "at": 0.3,
+          "params": {
+            "characterId": "hero",
+            "growSec": 1.0
+          }
+        },
+        {
+          "type": "aura",
+          "at": 0.9,
+          "params": {
+            "characterId": "hero",
+            "fadeIn": 0.6
+          }
+        },
+        {
+          "type": "white_flash",
+          "at": 1.3,
+          "durationSec": 0.3
+        },
+        {
+          "type": "shake",
+          "at": 1.3,
+          "durationSec": 0.8,
+          "params": {
+            "amp": 22
+          }
+        },
+        {
+          "type": "lightning_arcs",
+          "at": 1.3,
+          "durationSec": 5.2,
+          "params": {
+            "characterId": "hero"
+          }
+        },
+        {
+          "type": "embers",
+          "at": 1.2,
+          "params": {
+            "intensity": 1
+          }
+        }
+      ],
+      "audio": {
+        "music": "epic_rise",
+        "ambience": "wind_light",
+        "sfx": [
+          {
+            "id": "power_surge",
+            "at": 0.3
+          },
+          {
+            "id": "impact_boom",
+            "at": 1.3,
+            "gainDb": -4
+          },
+          {
+            "id": "whoosh",
+            "at": 2.3
+          },
+          {
+            "id": "boulder_roll",
+            "at": 2.5
+          },
+          {
+            "id": "riser",
+            "at": 4.6
+          }
+        ]
+      },
+      "transitionIn": "cut"
+    },
+    {
+      "id": "s6",
+      "beatId": "b6",
+      "startSec": 34,
+      "durationSec": 3,
+      "sceneId": "storm_mountain",
+      "sceneParams": {
+        "storm": 0,
+        "dawn": 1,
+        "cracks": 0.6,
+        "boulderCrack": 0.6,
+        "boulderS": 1.2
+      },
+      "framing": "wide",
+      "camera": {
+        "move": "push_in",
+        "from": {
+          "x": 1720,
+          "y": 360,
+          "zoom": 1
+        },
+        "to": {
+          "x": 1720,
+          "y": 380,
+          "zoom": 1.05
+        },
+        "easing": "easeOutSine"
+      },
+      "cast": [
+        {
+          "characterId": "hero",
+          "pose": "power_stance",
+          "scale": 0.8,
+          "x": 1640
+        }
+      ],
+      "grade": "dawn",
+      "vfx": [
+        {
+          "type": "god_rays",
+          "at": 0,
+          "params": {
+            "x": 760,
+            "y": 980
+          }
+        },
+        {
+          "type": "aura",
+          "at": 0,
+          "durationSec": 3,
+          "params": {
+            "characterId": "hero",
+            "intensity": 0.55,
+            "fadeIn": 0
+          }
+        },
+        {
+          "type": "embers",
+          "at": 0,
+          "params": {
+            "intensity": 0.6
+          }
+        }
+      ],
+      "text": {
+        "kind": "title_slam",
+        "content": "STRONGER",
+        "at": 0.3
+      },
+      "audio": {
+        "music": "impact_boom",
+        "ambience": "dawn_air",
+        "sfx": [
+          {
+            "id": "impact_boom",
+            "at": 0.3
+          }
+        ]
+      },
+      "transitionIn": "white_flash"
+    },
+    {
+      "id": "s7",
+      "beatId": "b7",
+      "startSec": 37,
+      "durationSec": 1,
+      "sceneId": "storm_mountain",
+      "sceneParams": {
+        "storm": 1,
+        "cracks": 0.25
+      },
+      "framing": "wide",
+      "camera": {
+        "move": "static",
+        "from": {
+          "x": 450,
+          "y": 1380,
+          "zoom": 1
+        }
+      },
+      "cast": [
+        {
+          "characterId": "hero",
+          "pose": "push_heavy",
+          "scale": 0.8,
+          "touch": "boulder",
+          "osc": [
+            {
+              "joint": "legN.0",
+              "amp": 9,
+              "periodSec": 1.4
+            },
+            {
+              "joint": "legF.0",
+              "amp": 9,
+              "periodSec": 1.4,
+              "phase": 3.14159
+            },
+            {
+              "joint": "torso",
+              "amp": 2,
+              "periodSec": 1.4
+            }
+          ]
+        }
+      ],
+      "tracks": [
+        {
+          "target": "prop.boulder.s",
+          "keys": [
+            {
+              "t": 0,
+              "v": 0.636
+            }
+          ]
+        }
+      ],
+      "grade": "storm_night",
+      "vfx": [
+        {
+          "type": "rain",
+          "at": 0,
+          "params": {
+            "intensity": 1,
+            "slant": 0.3
+          }
+        }
+      ],
+      "audio": {
+        "music": "low_drone_heartbeat",
+        "ambience": "storm",
+        "sfx": []
+      },
+      "transitionIn": "cut"
+    }
+  ],
+  "metadata": {
+    "title": "Stronger",
+    "description": "หนักแค่ไหน ก็ยกได้ — the weight that nearly breaks you is the weight that makes you stronger.",
+    "hashtags": [
+      "#discipline",
+      "#motivation",
+      "#resilience",
+      "#mindset",
+      "#consistency",
+      "#foryou"
+    ]
+  },
+  "settings": {
+    "watermark": "@YourChannel",
+    "seed": 7,
+    "auraPalette": "aura_peak_alt"
+  }
+}
