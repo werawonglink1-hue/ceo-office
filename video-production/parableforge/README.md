@@ -134,10 +134,60 @@ docs/                    PLAN.md (สถานะงาน), DECISIONS.md (เ�
 - **เพิ่มเสียง:** เพิ่ม id ใน `SFX`, `AMBIENCE` หรือ `MUSIC` แล้วเขียนตัวสร้างเสียงใน `src/audio/`
 - **เปลี่ยนสไตล์:** สร้าง preset YAML ใหม่แล้วส่ง `--preset` สี จังหวะ ตัวหนังสือ เกณฑ์ QA และ emotion map อยู่ในไฟล์เดียว
 
+## Remaster ตอน "stronger"
+
+ทำตอน B ใหม่ทั้งตอน โดยเก็บฉาก ตัวละคร โทนสี และเนื้อเรื่องเดิมไว้ ส่วนที่เขียนใหม่คือ:
+
+- การเคลื่อนไหว: ก้อนหินขยับด้วยการจำลองแรง (แรงผลัก แรงโน้มถ่วงตามความชัน แรงเสียดทานสถิตและแรงต้านการกลิ้ง ความเฉื่อย) มือวางบนขอบหินที่วาดจริง เท้าล็อกกับพื้นตอนรับน้ำหนัก ขาและแขนแก้ด้วย two-bone IK ความยาวกระดูกจึงคงที่ วงจรก้าวขึ้นเนินมี 7 ช่วง และมีการหายใจ การสั่น การหยุดพัก และการย่อตัวก่อนดัน
+- เพลง: วิเคราะห์เพลงที่ผู้ใช้ให้มาทั้งเพลง (BPM, beat, downbeat, ท่อน, phrase, ความดัง, crescendo, peak) เทียบหลายช่วง แล้วตัดสองท่อนต่อกันตรง downbeat ด้วย crossfade 0.25 วินาที ไม่ยืดหรือเร่งเพลง
+- เสียง: ฝน ลม ฝีเท้า หินครูดพื้น หายใจ ฟ้าร้อง เสียงชนขอบเหว เสียงหัวใจ ผูกกับเหตุการณ์ในภาพทุกเฟรม แล้วมิกซ์ให้ดนตรีนำที่ −14 LUFS, true peak ≤ −1 dBTP
+- ตัวหนังสือไทย: LINE Seed Sans TH Bold 7 ข้อความ (Hook → Build Up → Turning Point → Final) ขาวอุ่นกับคำเน้นสีทอง เข้าและเน้นคำตรงจังหวะเพลง วางในพื้นที่ปลอดภัยของ TikTok/Reels/Shorts และไม่ทับตัวละครหรือหิน
+- ภาพ: ฝนหลายชั้น หมอก เงาสัมผัสใต้เท้าและหิน ละอองเมื่อเท้ากระทบพื้น กล้อง push-in ช้า ๆ ในจังหวะสำคัญ
+
+```bash
+# เรนเดอร์ 01_Final_Cinematic.mp4, 02_Clean_NoText.mp4, 03_Thai_Subtitles.srt, 04_Music_Cue_Sheet.json และข้อมูล QC
+npx tsx scripts/remaster.ts --music <ไฟล์เพลง.mp3> --out out/remaster
+# (ตัวเลือก) --scale 0.5 เรนเดอร์ครึ่งขนาด, --start/--end เฉพาะช่วง, --data-only สร้างเฉพาะไฟล์ข้อมูลโดยไม่เข้ารหัสวิดีโอ
+
+# วัดต้นฉบับด้วยตัววัดเดียวกัน แล้วตรวจไฟล์ที่เรนเดอร์ทีละเฟรมและเขียน 05_Animation_QC_Report.md
+npx tsx scripts/measure-original.ts episodes/stronger.episode.json out/remaster/qc/before.json
+python tools/remaster_qc.py out/remaster
+
+# ภาพนิ่งหลายเวลาในแผ่นเดียว ไว้ดูก่อนเรนเดอร์จริง
+npx tsx scripts/remaster-preview.ts out/remaster-preview.png 0.3 1,8,16,24,31,36 6
+```
+
+เครื่องมือ Python ใช้แพ็กเกจใน `tools/requirements.txt` (`pip install -r tools/requirements.txt`)
+
+ถ้าจะเลือกช่วงเพลงใหม่ หรือใช้เพลงอื่น:
+
+```bash
+ffmpeg -i track.mp3 -ar 48000 -c:a pcm_f32le track.wav
+python tools/analyze_music.py track.wav analysis.json                       # beat, downbeat, ท่อน, phrase, ความดัง, peak
+python tools/plan_music.py analysis.json episodes/stronger.story-curve.json plan.json   # เทียบช่วงเพลงกับกราฟอารมณ์ของเรื่อง
+python tools/music_summary.py analysis.json plan.json episodes/stronger.music.json "<ชื่อเพลง>"
+# คัดลอก segments และ crossfadeSec ของตัวเลือกที่เลือก (plan.json: candidates[chosenIndex]) ไปที่ music ใน episodes/stronger.remaster.json
+python tools/map_beats.py analysis.json episodes/stronger.remaster.json   # เขียน beats/downbeats ในเวลาของวิดีโอ
+```
+
+ไฟล์เพลงไม่ได้อยู่ใน repository (เป็นไฟล์ของผู้ใช้) repository เก็บเฉพาะข้อมูลเวลาและความดังที่วิเคราะห์ได้
+
+| ต้องการแก้ | ไฟล์ |
+|---|---|
+| เวลาของเหตุการณ์ในเรื่อง ช่วงเพลง และ beat grid | `episodes/stronger.remaster.json` |
+| ท่าทาง ความเหนื่อย การหายใจ การสั่น จังหวะการดัน | `src/remaster/perform.ts` (เส้นโค้ง `lean`, `head`, `fatigue`, `tremble`, `breathRate`, `breathAmp` และ `pulses`) |
+| ค่าฟิสิกส์ของหิน | `src/remaster/boulder.ts` (`PHYS`) |
+| IK พื้นลาด และการกลิ้งของฝ่าเท้า | `src/remaster/kin.ts` |
+| ข้อความ เวลา คำเน้น และการจัดวาง | `src/remaster/typography.ts` (`planTitles`, `ThaiTitles`) |
+| เสียงประกอบและการมิกซ์ | `src/remaster/sound.ts` |
+| ฝน หมอก เงา และละออง | `src/remaster/look.ts` |
+| กล้องและ push-in | `src/remaster/camera.ts` |
+| เกณฑ์ตรวจการเคลื่อนไหว | `src/remaster/metrics.ts`, `src/remaster/qc.ts`, `tests/remaster-qc.test.ts` |
+
 ## ทดสอบ
 
 ```bash
-npm test            # vitest: schema, catalog, การตัดคำไทย, loudness, limiter, story providers, เรนเดอร์ + QA
+npm test            # vitest: schema, catalog, การตัดคำไทย, loudness, limiter, story providers, เรนเดอร์ + QA, การเคลื่อนไหวของ remaster
 npm run typecheck
 ```
 

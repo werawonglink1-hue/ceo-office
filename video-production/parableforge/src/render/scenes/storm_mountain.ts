@@ -43,8 +43,9 @@ function rolledCenter(d: number, r: number): { x: number; y: number } {
 function boulderState(p: Params) {
   const r = num(p, 'boulderR', 165);
   const d = num(p, 'boulderS', 0.3) * L;
-  const c = rolledCenter(d, r);
-  return { ...c, r, rot: d / r };
+  // A physics-driven performance may place the rock itself (centre and turn).
+  const c = typeof p.boulderX === 'number' && typeof p.boulderY === 'number' ? { x: p.boulderX, y: p.boulderY } : rolledCenter(d, r);
+  return { ...c, r, rot: typeof p.boulderRot === 'number' ? p.boulderRot : d / r };
 }
 
 function colors(f: SceneFrame) {
@@ -120,7 +121,7 @@ function drawSky(ctx: SKRSContext2D, f: SceneFrame) {
   }
 }
 
-function drawBoulder(ctx: SKRSContext2D, f: SceneFrame) {
+export function drawBoulder(ctx: SKRSContext2D, f: SceneFrame) {
   const c = colors(f);
   if (num(f.params, 'boulderVisible', 1) < 0.5) return;
   const b = boulderState(f.params);
@@ -261,7 +262,8 @@ function drawBack(ctx: SKRSContext2D, f: SceneFrame) {
     ctx.strokeStyle = OUTLINE;
     ctx.stroke();
   }
-  drawBoulder(ctx, f);
+  // boulderDeferred: the caller draws the rock later (e.g. over a contact shadow).
+  if (num(f.params, 'boulderDeferred', 0) < 0.5) drawBoulder(ctx, f);
 }
 
 export const stormMountain: Scene = {

@@ -58,6 +58,10 @@ export const SCENES: SceneInfo[] = [
       boulderVisible: '0/1 draw the boulder (default 1)',
       cracks: '0..1 how far the cracks have spread over the boulder (default 0.35)',
       boulderCrack: '0..1 glow inside the cracks (default 0)',
+      boulderX: 'world x of the boulder centre; with boulderY it overrides boulderS (set by a physics-driven performance, not by stories)',
+      boulderY: 'world y of the boulder centre (see boulderX)',
+      boulderRot: 'boulder turn in radians (default: rolled distance / radius)',
+      boulderDeferred: '0/1 skip the boulder in the background pass; the caller draws it later (default 0)',
     },
   },
   {

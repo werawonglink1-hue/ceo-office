@@ -1,0 +1,6 @@
+# Python tools for the remaster (music analysis and planning, QC). Tested with Python 3.13.
+numpy>=2.0
+scipy>=1.13
+librosa>=0.10
+soundfile>=0.12
+pythainlp>=5.0   # Thai word check in tools/remaster_qc.py

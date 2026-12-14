@@ -43,6 +43,8 @@ export interface Skeleton {
   legF: [Pt, Pt, Pt];
   footN: { c: Pt; angle: number };
   footF: { c: Pt; angle: number };
+  /** Chest width factor (breathing); 1 when absent. Bones never change length. */
+  chest?: number;
 }
 
 const add = (p: Pt, d: Pt, k: number): Pt => ({ x: p.x + d.x * k, y: p.y + d.y * k });
@@ -369,7 +371,7 @@ export function drawCharacter(ctx: SKRSContext2D, ch: Character, sk: Skeleton, o
   }
   // Torso and neck
   strokePath(ctx, [sk.shoulder, { x: sk.head.x - (sk.head.x - sk.shoulder.x) * 0.3, y: sk.head.y - (sk.head.y - sk.shoulder.y) * 0.3 }], 16 * s, body, o, oc);
-  strokePath(ctx, [mid(sk.hip, sk.shoulder, 0.08), mid(sk.hip, sk.shoulder, 0.9)], DIMS.torsoW * s, shirt, o, oc);
+  strokePath(ctx, [mid(sk.hip, sk.shoulder, 0.08), mid(sk.hip, sk.shoulder, 0.9)], DIMS.torsoW * s * (sk.chest ?? 1), shirt, o, oc);
   if (opts.hold === 'rice_bag') drawRiceBag(ctx, sk, o, oc);
   if (has('apron')) {
     const a = mid(sk.hip, sk.shoulder, 0.75);

@@ -23,7 +23,8 @@ const pn = (v: Vfx, k: string, d: number): number => (typeof v.params[k] === 'nu
 const ps = (v: Vfx, k: string, d: string): string => (typeof v.params[k] === 'string' ? (v.params[k] as string) : d);
 
 export function drawRain(ctx: SKRSContext2D, v: Vfx, t: number, T: number, W: number, H: number) {
-  const k = envelope(v, t, 0.4, 0.6) * pn(v, 'intensity', 1);
+  // fadeIn 0 continues the rain of the shot before without a dip at the cut.
+  const k = envelope(v, t, pn(v, 'fadeIn', 0.4), pn(v, 'fadeOut', 0.6)) * pn(v, 'intensity', 1);
   if (k <= 0) return;
   const n = Math.round(260 * k);
   const slant = pn(v, 'slant', 0.28);

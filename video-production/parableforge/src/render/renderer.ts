@@ -7,7 +7,7 @@ import { ease } from '../math.ts';
 import { registerFonts } from '../fonts.ts';
 import { castStates, evalCamera, sceneParams, shotIndexAt, trackValues, type CharState } from './timeline.ts';
 import { getScene } from './scenes/index.ts';
-import type { Cam, SceneFrame } from './scenes/types.ts';
+import type { Cam, Params, SceneFrame } from './scenes/types.ts';
 import { drawCharacter } from './rig.ts';
 import { applyGrade } from './grade.ts';
 import {
@@ -34,6 +34,23 @@ export const H = 1920;
 export interface RenderOptions {
   /** Output scale: 1 = 1080x1920, 0.5 = 540x960. */
   scale?: number;
+  /** Optional per-frame overrides and extra layers (e.g. a precomputed performance). */
+  hooks?: RenderHooks;
+}
+
+/**
+ * Hooks let a precomputed performance drive the frame: replace character skeletons, scene params
+ * and the camera, and add layers. All optional; without hooks the renderer behaves as before.
+ */
+export interface RenderHooks {
+  /** After the timeline is evaluated: mutate params and states[i].sk in place, optionally return a camera. */
+  frame?(e: { shot: Shot; t: number; T: number; frame: number; params: Params; states: CharState[] }): { cam?: Cam } | void;
+  /** World space, after the scene's back layer, before auras and characters. */
+  underCharacters?(ctx: SKRSContext2D, f: SceneFrame, states: CharState[]): void;
+  /** World space, after characters, the front layer and world effects. */
+  overWorld?(ctx: SKRSContext2D, f: SceneFrame, states: CharState[]): void;
+  /** Screen space, after screen effects (rain etc.) and before the grade. */
+  screen?(ctx: SKRSContext2D, f: SceneFrame): void;
 }
 
 export interface FrameInfo {
@@ -53,6 +70,7 @@ export class FrameRenderer {
   private b: Canvas;
   private out: Canvas;
   private chars: Map<string, Character>;
+  private hooks: RenderHooks;
   lastInfo: FrameInfo | null = null;
 
   constructor(
@@ -69,6 +87,7 @@ export class FrameRenderer {
     this.b = createCanvas(this.pxW, this.pxH);
     this.out = createCanvas(this.pxW, this.pxH);
     this.chars = new Map(ep.characters.map((c) => [c.id, c]));
+    this.hooks = opts.hooks ?? {};
   }
 
   get fps(): number {
@@ -125,7 +144,8 @@ export class FrameRenderer {
     const tracks = trackValues(shot, t);
     const params = sceneParams(shot, tracks);
     const states = castStates(shot, t, T, tracks, scene, params, this.chars, this.preset);
-    const cam = evalCamera(shot, t, tracks, scene, states);
+    const ov = this.hooks.frame?.({ shot, t, T, frame, params, states });
+    const cam = ov?.cam ?? evalCamera(shot, t, tracks, scene, states);
     const base = shot.camera.move === 'shake' ? shot.camera.shakePx ?? 10 : shot.camera.shakePx ?? 0;
     const shake = shakeOffset(shot.vfx, t, base + this.slamShake(shot, t));
     const f: SceneFrame = { t, T, params, preset: this.preset, seed: this.ep.settings.seed, cam, W, H };
@@ -146,6 +166,7 @@ export class FrameRenderer {
     w.scale(cam.zoom, cam.zoom);
     w.translate(-cam.x, -cam.y);
     scene.drawBack(w, f);
+    this.hooks.underCharacters?.(w, f, states);
     for (const v of shot.vfx) if (v.type === 'aura' && isActive(v, t) && states.length) drawAuraBack(w, stateOf(v.params.characterId).sk, v, t, aura);
     for (const st of states) drawCharacter(w, st.ch, st.sk, { hold: st.hold, face: st.face, tint: st.cast.tint });
     scene.drawFront?.(w, f);
@@ -156,6 +177,7 @@ export class FrameRenderer {
       else if (v.type === 'debris') drawDebris(w, v, t, typeof v.params.color === 'string' ? v.params.color : '#5A5456');
       else if (v.type === 'dust') drawDust(w, v, t);
     }
+    this.hooks.overWorld?.(w, f, states);
     w.restore();
     w.save();
     w.translate(shake.x, shake.y);
@@ -166,6 +188,7 @@ export class FrameRenderer {
       else if (v.type === 'god_rays') drawGodRays(w, v, t, W, H);
     }
     w.restore();
+    this.hooks.screen?.(w, f);
 
     // 2. Grade into the target.
     const tc = target.getContext('2d');
